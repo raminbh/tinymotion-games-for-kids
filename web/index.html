@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#7cc6ff">
+  <title data-i18n="ui.pageTitle">TinyMotion: Open Source Movement Games for Kids</title>
+  <meta name="description" content="Download seven free offline games for kids. Play together with a webcam and your own voice in English or Persian. No ads or accounts.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "./vendor/three/build/three.module.min.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <!-- Camera feed behind the 3D canvas -->
+  <video id="cam" playsinline muted></video>
+  <div id="stage"></div>
+  <!-- Debug overlay: tracking points (parent setting) -->
+  <canvas id="debug" hidden></canvas>
+
+  <!-- In-game overlay. Also used as the WebXR dom-overlay root. -->
+  <div id="hud" hidden>
+    <div id="stars" aria-label="stars">
+      <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+    </div>
+    <button id="exitBtn" class="hold" data-i18n-aria="ui.exitLabel" aria-label="Exit (hold)">✕</button>
+    <div id="hint">
+      <div class="hint-icon">💡</div>
+      <div class="hint-text"></div>
+    </div>
+    <div id="celebrate">⭐</div>
+    <div id="bye">
+      <div class="bye-icon">😴</div>
+      <div class="bye-text" data-i18n-dual="ui.bye"></div>
+      <div class="bye-note" data-i18n="ui.holdExit"></div>
+    </div>
+  </div>
+
+  <!-- Start screen: one big button per game -->
+  <section id="start">
+    <h1 data-i18n-dual="ui.letsPlay"></h1>
+    <div id="games"></div>
+    <button id="gearBtn" class="hold" data-i18n-aria="ui.gearLabel" aria-label="Parent settings (hold)">⚙️</button>
+    <p class="hold-tip" data-i18n="ui.holdGear"></p>
+  </section>
+
+  <!-- Parent panel. Texts: data-i18n keys from lang/<code>.js (filled by kit/i18n.js) -->
+  <section id="parent" hidden>
+    <header>
+      <h2 data-i18n="ui.parentTitle"></h2>
+      <button id="closeParent" data-i18n="ui.done"></button>
+    </header>
+
+    <h3 data-i18n="ui.langTitle"></h3>
+    <label class="row"><span data-i18n="ui.voiceLang"></span> <select id="optVoiceLang"></select></label>
+    <label class="row"><span data-i18n="ui.uiLang"></span> <select id="optUiLang"></select></label>
+    <p class="note" data-i18n="ui.langNote"></p>
+
+    <h3 data-i18n="ui.voiceTitle"></h3>
+    <p class="note" data-i18n="ui.voiceNote"></p>
+    <ul id="clipList"></ul>
+
+    <h3 data-i18n="ui.timeTitle"></h3>
+    <label class="row"><span data-i18n="ui.stopAfter"></span>
+      <select id="optMinutes">
+        <option value="5" data-i18n="ui.min5"></option>
+        <option value="10" data-i18n="ui.min10"></option>
+        <option value="15" data-i18n="ui.min15"></option>
+        <option value="0" data-i18n="ui.noLimit"></option>
+      </select>
+    </label>
+
+    <h3 data-i18n="ui.tvTitle"></h3>
+    <label class="row"><span data-i18n="ui.camera"></span>
+      <select id="optCamFacing">
+        <option value="user" data-i18n="ui.camFront"></option>
+        <option value="environment" data-i18n="ui.camBack"></option>
+      </select>
+    </label>
+    <label class="row"><span data-i18n="ui.detect"></span>
+      <select id="optDetect">
+        <option value="both" data-i18n="ui.detectBoth"></option>
+        <option value="body" data-i18n="ui.detectBody"></option>
+        <option value="motion" data-i18n="ui.detectMotion"></option>
+      </select>
+    </label>
+    <label class="row"><span data-i18n="ui.tracking"></span>
+      <select id="optTrack">
+        <option value="full" data-i18n="ui.trackFull"></option>
+        <option value="lite" data-i18n="ui.trackLite"></option>
+      </select>
+    </label>
+    <label class="row"><input type="checkbox" id="optOneChild"> <span data-i18n="ui.oneChild"></span></label>
+    <label class="row"><input type="checkbox" id="optCamSoft"> <span data-i18n="ui.camSoft"></span></label>
+    <label class="row"><input type="checkbox" id="optShowPoints"> <span data-i18n="ui.showPoints"></span></label>
+    <p class="note" data-i18n="ui.privacy"></p>
+
+    <div id="gameOptions"></div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

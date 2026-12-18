@@ -1,0 +1,36 @@
+# Private project plans and local assistant instructions
+/docs/
+/CLAUDE.md
+
+# Tool / session folders
+.playwright-mcp/
+.remember/
+.claude/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# Local play tests and recordings
+screenshots/
+recordings/
+*.webm
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.mp3
+*.ogg
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Node (later: gltf-transform etc.)
+node_modules/

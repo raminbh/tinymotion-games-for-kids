@@ -1,0 +1,7 @@
+# Keep private planning and assistant notes out of source archives.
+/CLAUDE.md export-ignore
+/docs export-ignore
+
+# Preserve upstream package bytes on Windows too.
+/web/vendor/three/** -text
+/web/vendor/tasks-vision/** -text

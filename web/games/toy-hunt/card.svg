@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+  <!-- Start-screen picture: a friendly red car and a bouncing blue ball. -->
+  <defs>
+    <radialGradient id="b" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#7cc2ff"/><stop offset="1" stop-color="#1565c0"/></radialGradient>
+  </defs>
+  <ellipse cx="78" cy="140" rx="58" ry="7" fill="#000" opacity=".12"/>
+  <ellipse cx="160" cy="142" rx="20" ry="4" fill="#000" opacity=".12"/>
+  <!-- car -->
+  <g transform="translate(18 62)">
+    <rect x="28" y="0" width="64" height="36" rx="16" fill="#e53935"/>
+    <rect x="0" y="22" width="120" height="44" rx="18" fill="#e53935"/>
+    <rect x="4" y="26" width="112" height="10" rx="5" fill="#fff" opacity=".25"/>
+    <rect x="36" y="7" width="26" height="18" rx="5" fill="#bfe6ff"/>
+    <ellipse cx="76" cy="15" rx="6.5" ry="8" fill="#fff"/><ellipse cx="88" cy="15" rx="6" ry="7.5" fill="#fff"/>
+    <circle cx="78" cy="17" r="3.8" fill="#1d2b3a"/><circle cx="90" cy="17" r="3.5" fill="#1d2b3a"/>
+    <circle cx="79.5" cy="15" r="1.2" fill="#fff"/><circle cx="91.5" cy="15" r="1.1" fill="#fff"/>
+    <path d="M100 44 q8 8 16 0" stroke="#1d2b3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="116" cy="34" r="5.5" fill="#fff6c0"/>
+    <rect x="-3" y="34" width="6" height="8" rx="2" fill="#ff5a5a"/>
+    <circle cx="30" cy="68" r="13" fill="#22252a"/><circle cx="30" cy="68" r="6" fill="#fff"/><circle cx="30" cy="68" r="2.5" fill="#e53935"/>
+    <circle cx="92" cy="68" r="13" fill="#22252a"/><circle cx="92" cy="68" r="6" fill="#fff"/><circle cx="92" cy="68" r="2.5" fill="#e53935"/>
+  </g>
+  <!-- ball -->
+  <circle cx="160" cy="78" r="22" fill="url(#b)"/>
+  <path d="M138.5 78 h43" stroke="#fff" stroke-width="5"/>
+  <circle cx="150" cy="66" r="3.5" fill="#fff"/><circle cx="168" cy="90" r="3.5" fill="#fff"/>
+  <ellipse cx="152" cy="68" rx="6" ry="3.5" fill="#fff" opacity=".35"/>
+  <!-- bounce lines -->
+  <path d="M146 112 q-4 6 0 12 M174 112 q4 6 0 12" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+  <!-- Start-screen picture: a friendly horizontal traffic light and a little car on a road. -->
+  <defs>
+    <radialGradient id="g" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#b9ffcf"/><stop offset="0.35" stop-color="#2ee05a"/><stop offset="1" stop-color="#1fb948"/>
+    </radialGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#7dffa8" stop-opacity=".8"/><stop offset="1" stop-color="#7dffa8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <line x1="62" y1="0" x2="62" y2="22" stroke="#33404d" stroke-width="5"/>
+  <line x1="138" y1="0" x2="138" y2="22" stroke="#33404d" stroke-width="5"/>
+  <rect x="18" y="20" width="164" height="62" rx="22" fill="#3a4652"/>
+  <rect x="18" y="20" width="164" height="16" rx="8" fill="#ffffff" opacity=".08"/>
+  <!-- red (sleeping) -->
+  <circle cx="50" cy="51" r="21" fill="#6e1f1c"/>
+  <path d="M40 49 q4 5 8 0 M52 49 q4 5 8 0" stroke="#2a0d0c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- yellow (sleeping) -->
+  <circle cx="100" cy="51" r="21" fill="#6d5a10"/>
+  <path d="M90 49 q4 5 8 0 M102 49 q4 5 8 0" stroke="#2c2405" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- green (awake, happy) -->
+  <circle cx="150" cy="51" r="38" fill="url(#glow)"/>
+  <circle cx="150" cy="51" r="22" fill="url(#g)"/>
+  <ellipse cx="143" cy="46" rx="4.5" ry="5.5" fill="#fff"/><ellipse cx="157" cy="46" rx="4.5" ry="5.5" fill="#fff"/>
+  <circle cx="144" cy="47.5" r="2.6" fill="#1d2b3a"/><circle cx="158" cy="47.5" r="2.6" fill="#1d2b3a"/>
+  <path d="M142 56 q8 8 16 0" stroke="#1d2b3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="137" cy="56" r="3" fill="#ff8aa8" opacity=".6"/><circle cx="163" cy="56" r="3" fill="#ff8aa8" opacity=".6"/>
+  <!-- road -->
+  <rect x="0" y="118" width="200" height="34" fill="#525a66"/>
+  <rect x="0" y="115" width="200" height="4" fill="#f4f1ea"/><rect x="0" y="151" width="200" height="4" fill="#f4f1ea"/>
+  <g fill="#f4f1ea"><rect x="128" y="122" width="26" height="4" rx="1"/><rect x="128" y="130" width="26" height="4" rx="1"/><rect x="128" y="138" width="26" height="4" rx="1"/><rect x="128" y="146" width="26" height="3" rx="1"/></g>
+  <!-- car -->
+  <g transform="translate(40 108)">
+    <rect x="16" y="0" width="38" height="20" rx="9" fill="#e53935"/>
+    <rect x="0" y="12" width="74" height="22" rx="10" fill="#e53935"/>
+    <rect x="2" y="14" width="70" height="6" rx="3" fill="#fff" opacity=".25"/>
+    <rect x="22" y="4" width="16" height="10" rx="3" fill="#bfe6ff"/>
+    <ellipse cx="47" cy="9" rx="4" ry="5" fill="#fff"/><circle cx="48.5" cy="10" r="2.3" fill="#1d2b3a"/>
+    <path d="M60 25 q5 5 10 0" stroke="#1d2b3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="71" cy="20" r="3.5" fill="#fff6c0"/>
+    <circle cx="18" cy="35" r="8" fill="#22252a"/><circle cx="18" cy="35" r="3.5" fill="#fff"/>
+    <circle cx="56" cy="35" r="8" fill="#22252a"/><circle cx="56" cy="35" r="3.5" fill="#fff"/>
+  </g>
+</svg>

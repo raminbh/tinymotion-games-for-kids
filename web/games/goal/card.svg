@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+  <!-- Start-screen picture: a football flies into a goal past a friendly blue robot keeper. -->
+  <rect x="0" y="134" width="200" height="26" fill="#9fd48b"/>
+  <rect x="0" y="132" width="200" height="4" fill="#ffffff" opacity=".8"/>
+  <!-- goal with net -->
+  <g transform="translate(96 40)">
+    <path d="M0 0 H92 V94 H0 Z" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+    <g stroke="#ffffff" stroke-width="1.6" opacity=".7">
+      <path d="M12 4 V92 M24 4 V92 M36 4 V92 M48 4 V92 M60 4 V92 M72 4 V92 M84 4 V92"/>
+      <path d="M4 14 H88 M4 28 H88 M4 42 H88 M4 56 H88 M4 70 H88 M4 84 H88"/>
+    </g>
+  </g>
+  <!-- robot keeper diving -->
+  <g transform="translate(150 96) rotate(-28)">
+    <rect x="-15" y="-2" width="30" height="34" rx="10" fill="#2f7de1"/>
+    <rect x="-24" y="-40" width="48" height="38" rx="14" fill="#2f7de1"/>
+    <rect x="-17" y="-33" width="34" height="22" rx="9" fill="#3d3d3d"/>
+    <ellipse cx="-7" cy="-23" rx="4" ry="5" fill="#fff"/><ellipse cx="7" cy="-23" rx="4" ry="5" fill="#fff"/>
+    <circle cx="-6" cy="-22" r="2" fill="#1d2b3a"/><circle cx="8" cy="-22" r="2" fill="#1d2b3a"/>
+    <ellipse cx="0" cy="-15" rx="5" ry="3.5" fill="#fff"/>
+    <rect x="-44" y="2" width="30" height="9" rx="4.5" fill="#2f7de1"/>
+    <circle cx="-46" cy="6" r="7" fill="#a5a49d"/>
+    <rect x="-4" y="30" width="9" height="16" rx="4" fill="#a5a49d"/>
+  </g>
+  <!-- football -->
+  <g transform="translate(62 76)">
+    <circle r="19" fill="#ffffff" stroke="#1d2b3a" stroke-width="2"/>
+    <path d="M0 -7 L6.7 -2.2 L4.1 5.7 L-4.1 5.7 L-6.7 -2.2 Z" fill="#1d2b3a"/>
+    <path d="M-12 -14 L-6 -17 L-3 -12 L-7 -8 Z M12 -14 L6 -17 L3 -12 L7 -8 Z M-17 6 L-15 12 L-9 11 L-10 5 Z M17 6 L15 12 L9 11 L10 5 Z M-4 17 L4 17 L3 12 L-3 12 Z" fill="#1d2b3a"/>
+  </g>
+  <path d="M24 108 q14 -40 30 -50" stroke="#ffd23f" stroke-width="3" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>
+</svg>
