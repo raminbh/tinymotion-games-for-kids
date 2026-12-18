@@ -1,0 +1,47 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Please do **not** add children's names, photos, video, voice clips or pictures of your home.
+        For a security or privacy problem, use the [security policy](https://github.com/raminbh/tinymotion-games-for-kids/security/policy) instead.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Which game, or "start screen" / "parent settings".
+      placeholder: Traffic Light
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Windows 11 laptop with webcam, Chrome 131
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How do you play?
+      options:
+        - TV or computer with a camera (mirror)
+        - Phone floor play (AR)
+        - Taps only, no camera
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console errors (optional)
+      description: Press F12, open the Console tab and paste any red errors.
+      render: text

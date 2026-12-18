@@ -1,0 +1,32 @@
+name: Game idea or improvement
+description: Suggest a new game or a change to an existing one.
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas from what children love are welcome. Please do **not** add children's names, photos, video or voice clips.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What does the child see, what do they do with their body, and what happens?
+      placeholder: Bubbles float down. The child pops them with hands or feet, and each pop plays a sound.
+    validations:
+      required: true
+  - type: input
+    id: age
+    attributes:
+      label: Child's age
+      placeholder: 2.5 years
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would a child enjoy it?
+      description: For example a favorite toy, animal or everyday moment.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to build this myself and open a pull request.

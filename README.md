@@ -16,10 +16,10 @@ I started this as a personal project. I'm sharing it so other dads, parents and 
 
 These webcam games for kids work on a laptop. Connect it to a TV if you want a bigger picture. Install [Python 3](https://www.python.org/downloads/) and a recent browser with WebGL before you go offline.
 
-**Download or clone the project.** On GitHub, choose **Code > Download ZIP** and extract the whole folder. If you prefer Git, copy the URL under **Code > HTTPS** and replace `REPOSITORY_URL` below:
+**Download or clone the project.** On GitHub, choose **Code > Download ZIP** and extract the whole folder. If you prefer Git, run:
 
 ```sh
-git clone REPOSITORY_URL tinymotion
+git clone https://github.com/raminbh/tinymotion-games-for-kids.git tinymotion
 cd tinymotion
 ```
 
@@ -82,7 +82,7 @@ The [language skill](skills/kit-language/SKILL.md) uses [English](web/lang/en.js
 
 ## Share feedback or contribute code
 
-Open a GitHub issue with the game name, device type, browser, what you tried and what happened. Please leave out children's names, photos, video, voice clips and pictures of your home.
+Open a [GitHub issue](https://github.com/raminbh/tinymotion-games-for-kids/issues/new/choose) with the game name, device type, browser, what you tried and what happened. Please leave out children's names, photos, video, voice clips and pictures of your home. To report a security problem, follow the [security policy](SECURITY.md) instead of opening a public issue. Read the [contributing guide](CONTRIBUTING.md) before you open a pull request.
 
 TinyMotion uses plain JavaScript modules, Three.js and MediaPipe Pose. There's no build step. The [shared kit](web/kit/) handles tracking, audio, settings and rewards. Each game has its own folder in [web/games](web/games/).
 
