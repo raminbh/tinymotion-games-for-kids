@@ -8,6 +8,7 @@ The start screen has one big button for each game:
 - **🚸 از خیابون رد شو (Cross the Street)** – for the TV with a camera. Same setup. See section 5.
 - **🍎 ماشین گشنه (Hungry Car)** – for the TV with a camera. Same setup. See section 5.
 - **🚚 کامیون گشنه (Hungry Truck)** – for the TV with a camera, about 3 m of clear floor. See section 5.
+- **🚗 ماشین‌سواری (Drive the Car)** – for the TV with a camera, some room to the sides. See section 5.
 - **⚽ فوتبال (Football)** – for the TV with a camera, the feet visible, about 3 m of clear floor. See section 5.
 - **🥄 هر لقمه یک قدم (Bite and Drive)** – for real meals: camera at the table. See section 5.
 - **🚗 ماشین و توپ (Cars & Balls)** – for the phone (AR). See below.
@@ -29,7 +30,7 @@ After 5 stars there is a big celebration and "آفرین!". After the play-time 
 
 ## 1. Start the game on the PC
 
-1. Install [Python 3](https://www.python.org/downloads/). [Download and extract the ZIP or clone the repository](README.md#play-offline-in-your-browser). All seven games work offline from the first launch.
+1. Install [Python 3](https://www.python.org/downloads/). [Download and extract the ZIP or clone the repository](README.md#play-offline-in-your-browser). All eight games work offline from the first launch.
 2. On Windows, double-click **`PLAY.bat`**. Alternatively, run `python serve.py 8000` from the project folder. Use `python3` on macOS or Linux.
 3. Open [http://localhost:8000](http://localhost:8000) on that computer. Don't open `index.html` directly.
 4. Keep the terminal window open while you play. Close it or press `Ctrl+C` to stop the server.
@@ -131,6 +132,7 @@ The ZIP and the Git clone include two skills for coding assistants. For example,
 - **Hungry Car:** fruits until the car is full (3 or 5); "fruits lower" for a small or sitting child.
 - **Hungry Truck:** balls until the truck is full (3 or 5); "walking to the ball pushes it" (on by
   default; off = only hands, feet, and motion near the ball count).
+- **Drive the Car:** steer with arms and walking (default), arms only, or walking only.
 - **Football:** "after 13 s without a kick, the ball shows a kick by itself" (on by default);
   "switch roles: after 3 goals your child is the goalkeeper" (on by default).
 - **Bite and Drive:** bites until the car is home (3, 5, 8); time between two counted bites
@@ -250,6 +252,25 @@ Same setup as Cross the Street: the whole body visible, about 3 m of clear floor
 - You can help: tap the ball on the screen.
 - If someone walking past pushes the ball by mistake, turn off **walking to the ball pushes it**:
   then only hands, feet, and motion close to the ball count.
+
+### Drive the Car (ماشین‌سواری)
+
+Camera 2–3 m away, the upper body visible, with some room to the left and right.
+
+- A road runs across the bottom of the screen, with a smiling car and a small steering wheel above it.
+  A ball drops onto the left or right part of the road and waits there.
+- Your child holds the arms out wide, like a steering wheel or airplane wings, and tilts them. The car
+  drives to the side of the lower hand, and the steering wheel turns with the arms. Level arms bring
+  the car back to the middle.
+- Without spread arms, the car follows your child walking or leaning left and right.
+- When the car reaches the ball: the car hops and honks, the ball pops into confetti, your voice says
+  the ball color ("توپ قرمز"), and a star fills. The next ball drops on the other side.
+- Nothing is missed: the ball waits as long as needed. After 9 seconds, it wiggles and your voice asks
+  "توپ کجاست؟".
+- You can help: tap anywhere on the screen and the car drives there.
+- Show the move first: hold your arms out next to your child and tilt them together.
+- If the car moves when your child only walks, or another person moves it, choose **arms only** in
+  Parent settings. For a child who does not spread the arms yet, choose **walking only**.
 
 ### Football (فوتبال)
 

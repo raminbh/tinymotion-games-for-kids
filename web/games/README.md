@@ -8,6 +8,7 @@ Look at the real games first:
 - `cross-street/game.js` – TV + camera game that uses the body center (walk left / right) and a phase loop.
 - `hungry-car/game.js` – touch zones on the sides + one central character that reacts (eat, chew, a happy drive and return).
 - `hungry-truck/game.js` – walk to an object (body center x) or touch it; the truck parks at alternating sides. Physics in a model's own frame: balls pile up in the bed, a kinematic bed tips them out.
+- `drive-car/game.js` – steer with tilted arms: the two hand groups (split at the head), the tilt angle sets the car position (position control, no overshoot); falls back to the body center (walk / lean) and parent taps anywhere (`onTouch`).
 - `goal/game.js` – ready-made parts: cannon-es physics for the ball (through `../../kit/physics.js`) and an animated glTF character (`GLTFLoader`, `SkeletonUtils.clone`, `AnimationMixer`, local file in `web/models/robot/`); kick direction from the foot velocity; a demo after 13 s idle; two rounds that switch roles.
 - `bite-drive/game.js` – a seated game: hand-to-mouth detection (`mouth` points, `body.size`), with a minimum gap (no reward for speed) and parent taps anywhere (`onTouch`).
 - `toy-hunt/game.js` – phone AR game (WebXR floor, 3D taps); the found floor is a physics floor (bouncing balls, kinematic cars).

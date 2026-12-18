@@ -169,11 +169,36 @@ if (t) {
 - After ~13 s without a kick, a demo kick (no star) shows what happens; stop the demos after 3
   in a row so the game does not play alone.
 
+## 15. Steer with tilted arms (tested in the browser with simulated hands: drive-car)
+
+The child holds both arms out (a steering wheel, airplane wings) and tilts them. Something moves
+to the side of the lower hand. Level arms bring it back to the middle.
+
+```js
+const hands = K.body.points.filter((p) => p.kind === 'hand');
+const mid = head ? head.x : K.body.center?.x;                  // split the hands at the head
+const l = avg(hands.filter((p) => p.x < mid)), r = avg(hands.filter((p) => p.x >= mid));
+const size = K.body.size || 0.12 * innerWidth;
+if (r.x - l.x > 1.1 * size) {                                  // arms out, not hands together
+  const a = Math.atan2(r.y - l.y, r.x - l.x);                  // > 0: the right hand is lower
+  const steer = Math.sign(a) * clamp((Math.abs(a) - 0.09) / (0.45 - 0.09), 0, 1);
+  g.targetX = steer * maxX;                                    // position control
+}
+```
+- Use **position control** (tilt = place), not speed control (tilt = turn rate): a toddler cannot
+  learn to stop an overshoot. Let the object drive to the place with a soft start and stop.
+- Dead zone ~5°, full steer at ~26°: a toddler tilts only a little.
+- Keep the arm mode for ~0.6 s when a hand drops out, then fall back to the body center (walk or
+  lean, pattern 3). Motion-only mode has no hands: the walk fallback still works.
+- Show the steering: a small wheel that turns with the arms tells the child the game sees him.
+- Tap fallback: a tap anywhere sends the object to that place (`onTouch`).
+- Not tested with a real child and camera yet.
+
 ## Theme ideas to patterns
 
 | The child loves | Good pattern | Moment of joy |
 |---|---|---|
-| cars, trucks | 1 (touch the light / horn), 3, 4 | the car honks and drives |
+| cars, trucks | 1 (touch the light / horn), 3, 4, 15 (steer the car) | the car honks and drives |
 | trains | 6 or 1 (wave to the driver), 4 | the train toots and leaves the station |
 | dinosaurs | 5 (stomp/jump), 7 | the dinosaur stomps, the ground shakes (camera shake ≤ 0.2 s) |
 | animals | 1, 10 | the animal makes its sound (add a synth sound if needed) |

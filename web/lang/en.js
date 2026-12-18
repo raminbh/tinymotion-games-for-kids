@@ -159,6 +159,16 @@ export default {
         glKeeper: 'Switch roles: after 3 goals your child is the goalkeeper',
       },
     },
+    'drive-car': {
+      title: 'Drive the Car',
+      hint: 'Camera 2–3 m away, the upper body visible, some room to the sides. Your child holds the arms out like a steering wheel and tilts them, or walks left and right. Tap where the car should go to help.',
+      opt: {
+        dcSteer: 'Steer with',
+        dcSteer_both: 'Arms and walking',
+        dcSteer_arms: 'Arms only',
+        dcSteer_walk: 'Walking only',
+      },
+    },
     'toy-hunt': {
       title: 'Cars & Balls',
       hint: 'Point the phone at the floor',
