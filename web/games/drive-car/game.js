@@ -289,7 +289,7 @@ function updateBall(dt) {
 // ---------------------------------------------------------------- steering
 // Hands of the followed child, split into the left and the right group by the head.
 function readArms() {
-  const pts = K.body.points;
+  const pts = K.body.childPoints || K.body.points;      // "play with a parent": only the child steers
   const hands = pts.filter((p) => p.kind === 'hand');
   if (hands.length < 2) return null;
   const head = pts.find((p) => p.kind === 'head');

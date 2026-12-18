@@ -32,6 +32,7 @@ export default {
     // { key, type: 'select', icon, default, choices: [{ value }] }
   ],
   status: (kit) => kit.t('ui.statusTV'),     // optional small text under the button
+  handMarks: false,                          // optional: no glowing mittens on the hands in this game (default: shown)
   celebrateDelay: 1400,                      // optional, ms after the 5th star
 
   start(kit) {},                             // build the scene; may be async
@@ -77,8 +78,9 @@ Check with `node tests/lang.test.mjs`. To add a language, see `skills/kit-langua
 | `kit.view.toScreen(vec3)` / `toWorld(x, y, z)` / `pxPerUnit()` | Convert between world and screen pixels. |
 | `kit.startTracking()` | Mirror games: open the camera (mirrored) and start body + motion tracking. Does not block. |
 | `kit.input.hitCircle(x, y, r, { kinds, motion, minMotion })` | Is a hand / foot / motion / tap inside this screen circle? Returns a touch `{x, y, vx, vy, kind, source}` or `null`. Call every frame and use a cooldown. |
+| `kit.hold(key, x, y, r, { seconds, hex, kinds, motion })` | Hold to select: a ring fills while a hand stays on the target (screen pixels); a parent tap selects at once. Call every frame; returns `{ done, progress, touch }`, `done` is true in one frame, then the hand must leave once. Quick accidental touches do not count. |
 | `kit.input.motionIn(x, y, r)` | Share (0..1) of moving pixels in a screen circle. |
-| `kit.body` | `{people, points, center, handsUp, size, seenFor, fps, followed}`. Point kinds: `hand`, `foot`, `head` (nose), `mouth` (mouth corners). `size` is the shoulder width in screen pixels (or `null`): use it as the scale for distances near the body. `center` is the body center in screen pixels (hips, else shoulders, else motion), smoothed. `points` are smoothed with a One Euro filter (`kit/tracking/filter.js`); `point.person` is a stable person id (`kit/tracking/people.js`). With the setting "Follow one child" (`settings.oneChild`, default on), `points`, `center`, `handsUp` and `seenFor` come only from the followed child (`followed` = its id); `people` still counts everyone. |
+| `kit.body` | `{people, points, center, handsUp, size, seenFor, fps, followed}`. Point kinds: `hand`, `foot`, `head` (nose), `mouth` (mouth corners). `size` is the shoulder width in screen pixels (or `null`): use it as the scale for distances near the body. `center` is the body center in screen pixels (hips, else shoulders, else motion), smoothed. `points` are smoothed with a One Euro filter (`kit/tracking/filter.js`); `point.person` is a stable person id (`kit/tracking/people.js`). With the setting "Follow one child" (`settings.oneChild`, default on), `points`, `center`, `handsUp` and `seenFor` come only from the followed child (`followed` = its id); `people` still counts everyone. `child` is the child's id and `childPoints` only the child's points: use `childPoints` for moves of one body (arm steering, hand to mouth). With "Play with a parent" (`settings.together`, default off) `points` has everybody (touches count for both), but `center`, `size` and `handsUp` still come from the child. |
 | `kit.sound` | `horn boing pop blip sparkle engine clap fanfare brake quack ding munch`. |
 | `kit.voice.say(['red', 'stop'])` | Plays the parent's clips in order. Missing clips use local text-to-speech or stay silent if no matching offline voice is available. |
 | `kit.voice.phrase(name, slots)` | Word keys in the word order of the voice language (`thingColor`, `askWhere`). |
@@ -103,6 +105,14 @@ A game may expose `debug: state` for browser tests (`__app.games.find(g => g.id 
 
 A coding agent can write a new game for you with the game-maker skill in `skills/kid-motion-game/`.
 Check any game with `node skills/kid-motion-game/scripts/check_game.mjs <id>`.
+
+## What the kit adds to every mirror game
+
+- **Glowing mittens** on the hands (setting `handMarks`, default on): the child sees where the camera
+  sees his hands. Gold for the child, blue for other people with "Play with a parent". Drawn on top of
+  the scene with any camera. Turn them off for a game with `handMarks: false` (for example a meal game).
+- **The goodbye wave**: when the play time is over, the robot pops up in the middle, waves, and the voice
+  says `bye`; after 4 s the goodbye screen comes. Nothing to do in the game (keep `canEnd` honest).
 
 ## Toddler rules (every game)
 

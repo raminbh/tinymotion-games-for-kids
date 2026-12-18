@@ -35,13 +35,15 @@ export function createInput(settings) {
 
   const body = {
     people: 0,          // number of people Pose sees
-    points: [],         // [{x, y, vx, vy, kind: 'hand'|'foot'|'head', source: 'body', person}]
+    points: [],         // [{x, y, vx, vy, kind: 'hand'|'foot'|'head', source: 'body', person, lm}] (lm: MediaPipe landmark id)
     center: null,       // {x, y} body center (hips, else shoulders, else motion), or null
     handsUp: false,     // both wrists above the nose (any person)
     size: null,         // shoulder width in screen pixels (smoothed), or null: scale for distances near the body
     seenFor: 0,         // seconds a person has been seen without a break
     fps: 0,             // tracking updates per second
     followed: null,     // id of the followed child ("follow one child" setting), or null
+    child: null,        // id of the child (the lowest head), also with "play with a parent"; or null
+    childPoints: [],    // the child's points only: use them for one-body moves (arm steering)
   };
 
   const useMotion = () => settings.detect !== 'body';
@@ -113,7 +115,7 @@ export function createInput(settings) {
       smooth.clear();
       tracker.reset();
       taps = [];
-      Object.assign(body, { people: 0, points: [], center: null, handsUp: false, size: null, seenFor: 0, fps: 0, followed: null });
+      Object.assign(body, { people: 0, points: [], center: null, handsUp: false, size: null, seenFor: 0, fps: 0, followed: null, child: null, childPoints: [] });
     },
 
     addTap(t) { taps.push({ ...t, used: false }); },
@@ -148,9 +150,15 @@ export function createInput(settings) {
       else if (usePose() && Pose.status === 'off') Pose.load();
 
       // Stable ids per person; with "follow one child" only that child counts.
+      // "Play with a parent": everybody's points count (touches), but the body
+      // center, size and "hands up" come from the child, so walking and steering
+      // still follow the child.
       let tracked = tracker.update(people, dt);
       const follow = settings.oneChild !== false;
-      if (follow) tracked = tracked.filter((t) => t.id === tracker.locked);
+      const together = !!settings.together;
+      const child = tracker.locked;
+      if (follow && !together) tracked = tracked.filter((t) => t.id === child);
+      if (together) tracked.sort((a, b) => (b.id === child) - (a.id === child));
 
       const points = [];
       const seen = new Set();
@@ -164,7 +172,7 @@ export function createInput(settings) {
           const key = id * 100 + i;
           seen.add(key);
           const s = smoothPoint(key, lmScreen(lms[i]), dt);
-          points.push({ x: s.x, y: s.y, vx: s.vx, vy: s.vy, kind, source: 'body', person: id });
+          points.push({ x: s.x, y: s.y, vx: s.vx, vy: s.vy, kind, source: 'body', person: id, lm: i });
         }
         if (!center) {
           const [a, b] = vis(lms[23]) && vis(lms[24]) ? [lms[23], lms[24]]
@@ -183,7 +191,7 @@ export function createInput(settings) {
           seen.add(key);
           size = smoothPoint(key, { x: Math.hypot(a.x - b.x, a.y - b.y), y: 0 }, dt, CENTER_FILTER).x;
         }
-        if (vis(lms[0]) && vis(lms[15]) && vis(lms[16]) && lms[15].y < lms[0].y && lms[16].y < lms[0].y) handsUp = true;
+        if ((!together || id === child) && vis(lms[0]) && vis(lms[15]) && vis(lms[16]) && lms[15].y < lms[0].y && lms[16].y < lms[0].y) handsUp = true;
       }
       for (const k of smooth.keys()) if (!seen.has(k)) smooth.delete(k);
 
@@ -198,6 +206,8 @@ export function createInput(settings) {
       body.size = size;
       body.seenFor = tracked.length ? body.seenFor + dt : 0;
       body.followed = follow ? tracker.locked : null;
+      body.child = follow || together ? child : null;
+      body.childPoints = together ? points.filter((p) => p.person === child) : points;
       return true;
     },
 

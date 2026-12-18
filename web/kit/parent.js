@@ -146,6 +146,8 @@ export function initParentPanel(games, onClose, gameTitle) {
     $('optShowPoints').checked = settings.showPoints;
     $('optTrack').value = settings.trackQuality;
     $('optOneChild').checked = settings.oneChild;
+    $('optTogether').checked = !!settings.together;
+    $('optHandMarks').checked = settings.handMarks !== false;
     $('optCamSoft').checked = settings.camSoft;
     render();
     $('parent').hidden = false;
@@ -158,6 +160,8 @@ export function initParentPanel(games, onClose, gameTitle) {
     settings.showPoints = $('optShowPoints').checked;
     settings.trackQuality = $('optTrack').value;
     settings.oneChild = $('optOneChild').checked;
+    settings.together = $('optTogether').checked;
+    settings.handMarks = $('optHandMarks').checked;
     settings.camSoft = $('optCamSoft').checked;
     settings.voiceLang = I18n.voice;
     settings.uiLang = I18n.ui;

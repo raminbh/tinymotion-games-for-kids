@@ -15,6 +15,7 @@ export function createView(camera) {
 
   const view = {
     bounds,
+    camera,
 
     // Put the camera in front of the play plane. Call from a game's start().
     setup() {
@@ -54,6 +55,21 @@ export function createView(camera) {
 
     // Screen pixels per world unit on the plane z = 0.
     pxPerUnit() { return window.innerHeight / bounds.height; },
+
+    // World point at screen pixels (x, y), `dist` units in front of the camera.
+    // Works with any camera a game sets (also a driver's view), so the kit can
+    // draw things over the picture (hand marks, hold rings, the goodbye robot).
+    atScreen(x, y, dist, out = new THREE.Vector3()) {
+      const ndc = new THREE.Vector2((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
+      camera.updateMatrixWorld();
+      ray.setFromCamera(ndc, camera);
+      return out.copy(ray.ray.direction).multiplyScalar(dist).add(ray.ray.origin);
+    },
+
+    // World units per screen pixel at `dist` units in front of the camera.
+    unitsPerPixel(dist) {
+      return (2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / window.innerHeight;
+    },
   };
   return view;
 }

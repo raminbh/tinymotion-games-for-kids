@@ -21,7 +21,8 @@ The car honks and drives away, or the ball jumps and bounces on the floor, then 
 seconds (a car that drives away can bump it). Confetti flies, a star fills,
 and your recorded voice says the toy name and its color (for example "ماشین قرمز").
 After 5 stars there is a big celebration and "آفرین!". After the play-time limit
-(default 10 minutes) the game says "خداحافظ" and stops.
+(default 10 minutes) the game says "خداحافظ" and stops. In the TV games, a friendly robot first pops
+up and waves goodbye.
 
 - **You** hold the phone and point it at the floor.
 - **Your child** touches the toy on the screen.
@@ -124,7 +125,10 @@ The ZIP and the Git clone include two skills for coding assistants. For example,
 - **TV camera games:** front camera / webcam (mirror) or back camera; touch detection
   (body + motion, body only, motion only); body tracking **Accurate** (default) or **Fast**
   (for slow phones); **Follow one child** (on by default: tracking starts with the lowest
-  head in the picture); **Soft frame around the camera picture**
+  head in the picture); **Play with a parent** (off by default: your hands touch the toys too, but
+  walking and steering still follow your child; your mittens are blue, your child's are gold);
+  **Glowing mittens on the hands** (on by default: your child sees where the camera sees the hands;
+  never shown in Bite and Drive); **Soft frame around the camera picture**
   (off by default: a soft frame and a calmer room picture, so the toys stand out; turn it on
   only on a fast device, because it makes slow laptops less smooth); "Show tracking points" to
   check what the camera sees.
@@ -192,6 +196,9 @@ Body tracking works much better in a good room. Check these before you play:
 - **One child at a time.** With "Follow one child" on, the game follows the person whose
   head is lowest in the picture when the game starts. If you kneel, the game may follow you.
   Stand or stay out of the picture for the first few seconds.
+- **Play together.** Turn on "Play with a parent" to touch the toys with your child. Stand
+  behind or next to your child, not lower: the game still follows the lowest head for walking and
+  steering.
 - If the game still reacts late, choose **Fast** body tracking in Parent settings.
 
 ### Other setups

@@ -16,6 +16,9 @@ import { createView } from './view.js';
 import { Video } from './camera.js';
 import { createInput } from './input.js';
 import { Pose } from './tracking/pose.js';
+import { createHandMarks } from './marks.js';
+import { createHolds } from './hold.js';
+import { createGoodbye } from './goodbye.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -28,6 +31,8 @@ const BASE_DEFAULTS = {
   showPoints: false,    // debug overlay with tracking points
   trackQuality: 'full', // body tracking model: 'full' (accurate) | 'lite' (fast)
   oneChild: true,       // follow one child; other people do not touch the game
+  together: false,      // play with a parent: everybody's hands count, walking and steering follow the child
+  handMarks: true,      // glowing mittens on the hands in mirror games (a game can turn them off)
   camSoft: false,       // soft frame + calmer camera picture (costs FPS on weak devices)
   smoothing: 'oneeuro', // 'oneeuro' | 'simple' (old smoothing; console only, for comparison)
   voiceLang: I18n.voice, // what the child hears (lang/index.js has the first-run default)
@@ -101,6 +106,9 @@ const clock = new THREE.Clock();
 const fx = createFx(scene);
 const view = createView(camera);
 const input = createInput(settings);
+const marks = createHandMarks(scene, view);
+const holds = createHolds(scene, view, input);
+const goodbye = createGoodbye(scene, view);
 const debugCanvas = $('debug');
 
 // Automatic resolution: when drawing alone stays under LOW_FPS for LOW_SECS,
@@ -246,6 +254,9 @@ export const kit = {
   view,                                   // 2.5D mirror view helpers
   video: Video,                           // camera video (open/close, mapping)
   input,                                  // hitCircle(), motionIn(), body
+  // Hold to select: a ring fills while a hand stays on the target (taps select at once).
+  // kit.hold(key, x, y, r, { seconds, hex, kinds, motion }) -> { done, progress, touch }
+  hold: (key, x, y, r, opts) => holds.hold(key, x, y, r, opts),
   get body() { return input.body; },
   xr,
   delay,
@@ -267,6 +278,8 @@ export async function startGame(game) {
   state.ended = false;
   state.stars = 0;
   kit.elapsed = 0;
+  goodbye.hide();
+  holds.clear();
   Hud.renderStars(0, false);
   Hud.bye(false);
   Hud.hint(false);
@@ -292,6 +305,9 @@ export function stopGame() {
   }
   state.game = null;
   fx.clear();
+  holds.clear();
+  marks.hideAll();
+  goodbye.hide();
   Voice.cancel();
   input.stop();
   Video.close();
@@ -312,11 +328,18 @@ function exitGame() {
   else stopGame();
 }
 
+// End of the round: the robot waves and the voice says "bye", then the goodbye screen.
+const BYE_SCREEN_AFTER = 4000;   // ms the waving robot shows before the goodbye screen
 function endSession() {
   clearGameTimers();
   state.ended = true;
-  Hud.bye(true);
   delay(() => say(['bye']), 400);
+  if (renderer.xr.isPresenting) { Hud.bye(true); return; }
+  goodbye.show().then((ok) => {
+    if (!state.ended || !state.running) { goodbye.hide(); return; }
+    if (ok) delay(() => Hud.bye(true), BYE_SCREEN_AFTER);
+    else Hud.bye(true);
+  });
 }
 
 async function requestWakeLock() {
@@ -359,6 +382,7 @@ function animate(time, frame) {
   if (state.running && !state.ended && game) {
     kit.elapsed += dt;
     tracked = input.tick(performance.now());
+    holds.begin(dt);
     game.update?.(dt, kit, frame);
     for (const t of input.takeUnusedTaps()) game.onTouch?.(t, kit);
     const limit = settings.minutes * 60;
@@ -367,6 +391,11 @@ function animate(time, frame) {
     input.takeUnusedTaps();
   }
   fx.update(dt);
+  holds.frame(dt);
+  const showMarks = state.running && !state.ended && game?.setup === 'mirror' && game.handMarks !== false
+    && settings.handMarks !== false && !renderer.xr.isPresenting;
+  marks.update(dt, showMarks ? input.body : null);
+  goodbye.update(dt);
   adaptResolution(start, tracked);
   input.drawDebug(debugCanvas, `drawing ${perf.fps.toFixed(0)} fps | pixel ratio ${renderer.getPixelRatio()} | ${gpuName}`);
   renderer.render(scene, camera);

@@ -89,9 +89,11 @@ Keep the first version small: **one** core loop that is fun 20 times in a row. N
    `art: new URL('./card.svg', import.meta.url).href` and a light `cardColor` (for example `'#e9fbef'`).
 6. Prefix option keys with a short game prefix (`dinoBig`, not `big`).
 7. Add `debug: g` so a browser test can read the state.
-8. Read the body from `kit.body` and `kit.input.hitCircle(...)` only. The kit already smooths the
-   points (One Euro filter) and follows one child when the parent turns that on; do not add your
-   own smoothing or person choice.
+8. Read the body from `kit.body`, `kit.input.hitCircle(...)` and `kit.hold(...)` (hold to select) only.
+   For a move of one body (arm steering, hand to mouth) use `kit.body.childPoints`, so "Play with a
+   parent" still works. The kit draws glowing mittens on the hands; set `handMarks: false` if they
+   would cover something important. The kit already smooths the points (One Euro filter) and
+   follows one child when the parent turns that on; do not add your own smoothing or person choice.
 
 ### 4. Voice words
 

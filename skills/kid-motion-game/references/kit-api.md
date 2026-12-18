@@ -46,6 +46,11 @@ All input positions are **screen pixels of the mirrored picture** (what the chil
   - Tap only (parent help): `{ kinds: [], motion: false }`.
   - Hands only, no motion: `{ kinds: ['hand'], motion: false }` (stricter; use for small zones close together).
 - `kit.input.motionIn(x, y, r)` → share 0..1 of moving cells in the circle.
+- `kit.hold(key, x, y, r, { seconds = 0.8, hex, kinds, motion, minMotion })` → `{ done, progress, touch }`.
+  Hold to select (pattern 17): call it every frame for each target, like `hitCircle`. A ring fills
+  while something stays in the circle and empties twice as fast when it leaves; `done` is true in
+  one frame when it is full, then the hand must leave once before the next select. A parent tap
+  selects at once. The kit draws the ring on top (any camera) and removes it when the game stops.
 - `kit.body` (updated about 30 times per second when the camera works):
   - `people`: number of people that Pose sees.
   - `points`: `[{ x, y, vx, vy, kind, source: 'body', person }]`. Kinds: `hand` (wrists, fingers),
@@ -62,7 +67,12 @@ All input positions are **screen pixels of the mirrored picture** (what the chil
   - `fps`: tracking updates per second.
   - `followed`: id of the followed child, or `null`. With the parent setting "Follow one child"
     (default on) `points`, `center`, `handsUp` and `seenFor` come only from that child; `people`
-    counts everyone. `point.person` is a stable person id.
+    counts everyone. `point.person` is a stable person id; `point.lm` is the MediaPipe landmark id
+    (odd = the person's left side).
+  - `child`: id of the child (the lowest head). `childPoints`: only the child's points.
+    With "Play with a parent" (`settings.together`, default off) `points` has everybody, so the
+    parent's hands touch zones too, but `center`, `size` and `handsUp` still come from the child.
+    Read moves of one body from `childPoints` (arm steering, hand to mouth), not from `points`.
   - Points and `center` are smoothed with a One Euro filter (little jitter when still, little lag
     in fast moves). Do not add more smoothing on top of them; it only adds lag.
 - Parent setting "Touch detection": `both` (default), `body` (Pose only), `motion` (motion only).

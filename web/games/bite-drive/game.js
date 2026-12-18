@@ -349,8 +349,9 @@ function updateGarage(dt) {
 function detectBite(dt, kit) {
   const body = kit.body;
   const H = window.innerHeight;
-  const mouths = body.points.filter((p) => p.kind === 'mouth');
-  const head = body.points.find((p) => p.kind === 'head');
+  const pts = body.childPoints || body.points;   // "play with a parent": only the child's own bites count
+  const mouths = pts.filter((p) => p.kind === 'mouth');
+  const head = pts.find((p) => p.kind === 'head');
   const scale = body.size || 0.18 * H;          // shoulder width in px (a child at ~1 m: about 15-25% of the screen height)
   if (mouths.length) {
     const x = mouths.reduce((s, p) => s + p.x, 0) / mouths.length;
@@ -361,7 +362,7 @@ function detectBite(dt, kit) {
   } else if (g.mouthAt && kit.elapsed - g.mouthAt.t > MOUTH_MEMORY) {
     g.mouthAt = null;
   }
-  const hands = body.points.filter((p) => p.kind === 'hand');
+  const hands = pts.filter((p) => p.kind === 'hand');
   if (!g.mouthAt || !hands.length) {
     g.dist = null;
     // No hand seen: it may be under the table (away) or in front of the face (near).
@@ -394,6 +395,7 @@ export default {
   art: new URL('./card.svg', import.meta.url).href,
   cardColor: '#fff4e5',
   setup: 'mirror',
+  handMarks: false,                // no glowing mittens over the face while eating
   ageMin: 2,
   voiceClips: [
     'yum', 'bite', 'bravo', // texts: web/lang/<code>.js words

@@ -226,6 +226,28 @@ for (const it of g.scenery) { it.z += speed * dt; if (it.z > NEAR_END) place(it,
   material per color between the scenery pieces.
 - Not tested with a real child and camera yet.
 
+## 17. Hold to select (kit helper, tested in the browser with simulated hands)
+
+A ring fills while the hand stays on the target. Use it when quick, accidental touches must not
+count: a choice between two things ("which ball?"), a menu with the hands, a "ready?" button.
+
+```js
+const h = kit.hold('left', x, y, r, { seconds: 0.8, hex: 0xff5252 });   // every frame
+if (h.done) choose('left');
+```
+- 0.6–1 s for a toddler. Longer feels like nothing happens.
+- Not for the main fast loop of a game (touch a ball): there, a direct touch is more fun.
+- The empty ring shows only while something holds it, so targets do not get busy outlines.
+- A parent tap selects at once.
+
+## Kit features every mirror game gets
+
+- Glowing mittens on the hands (`handMarks`): no code needed. Turn them off with
+  `handMarks: false` in the plugin when they would cover something important (a face while eating).
+- "Play with a parent" (`settings.together`): the parent's hands touch zones too. Read one-body
+  moves (arm steering, hand to mouth) from `kit.body.childPoints`, not `points`.
+- The goodbye wave at the end of the play time: the robot waves and the voice says "bye".
+
 ## Theme ideas to patterns
 
 | The child loves | Good pattern | Moment of joy |

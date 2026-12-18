@@ -90,6 +90,8 @@ export default {
     trackFull: 'Accurate',
     trackLite: 'Fast (for slow phones)',
     oneChild: 'Follow one child (other people do not count)',
+    together: 'Play with a parent: your hands count too (walking and steering still follow the child)',
+    handMarks: 'Glowing mittens on the hands (your child sees what the camera sees)',
     camSoft: 'Soft frame around the camera picture (for fast devices)',
     showPoints: 'Show tracking points (for testing)',
     privacy: 'The camera picture is used only on this device. Nothing is uploaded.',

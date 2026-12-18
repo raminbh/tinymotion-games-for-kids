@@ -47,7 +47,7 @@ Play together. Clear the floor and keep cables out of reach. Stand about 2 to 3 
 | Bite and Drive | At a supervised meal, tap to move the car or let the camera detect a hand near the mouth. There's no reward for eating faster. |
 | Cars & Balls | Hold a phone while your child taps toys in the camera view. On supported Android devices, WebXR puts them on the floor. |
 
-The games give stars and celebrate after five. There's no game over. A parent can help with a tap or click.
+The games give stars and celebrate after five. There's no game over. A parent can help with a tap or click. In the camera games, glowing mittens show your child where the camera sees the hands. You can also play together: turn on "Play with a parent" and your hands count too. When the play time is over, a robot waves goodbye.
 
 ## Change the language and record your voice
 
