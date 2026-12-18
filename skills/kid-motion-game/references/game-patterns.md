@@ -194,11 +194,43 @@ if (r.x - l.x > 1.1 * size) {                                  // arms out, not 
 - Tap fallback: a tap anywhere sends the object to that place (`onTouch`).
 - Not tested with a real child and camera yet.
 
+## 16. A driver's view with the camera as the sky (tested in the browser with simulated hands: road-trip)
+
+The child sits in a vehicle and looks down a 3D street. The world comes toward him. This is the
+"car game" look, but the mirror rule still holds: the child must see himself.
+
+```js
+// start(): the game owns the camera until stop()
+kit.view.setup();                         // resets the kit camera first
+kit.camera.fov = 50; kit.camera.far = FAR + 20; kit.camera.updateProjectionMatrix();
+// update(): the camera only moves across the road; the world moves toward it (+z)
+cam.position.set(g.carX, EYE, 0);
+cam.rotation.set(0.11, -yaw, 0, 'YXZ');   // look up a bit: the horizon sits low, ~62% from the top
+for (const it of g.scenery) { it.z += speed * dt; if (it.z > NEAR_END) place(it, it.z - SPAN); }
+// stop(): kit.view.setup() puts the mirror camera back for the next game
+```
+- **Draw nothing above the horizon.** No sky, no clouds: the canvas is transparent, so the camera
+  picture is the sky, and the child sees himself in the middle. Trees and houses stand only at the
+  sides. Grass and road are see-through (opacity 0.55–0.8) over the child's legs.
+- Fade the ground out at the far end with an `alphaMap` (a canvas gradient). Let far things grow in
+  (`scale` from 0 over the last ~20 units) instead of popping up at the horizon.
+- **No missed targets:** when the vehicle is not in line with the target, it slows down and stops
+  in front of it and waits (`speed ∝ distance − stopDistance`). In line, it drives on and catches it.
+  Steering across the road works also while it stands.
+- Keep the dashboard small: a thin hood band at the bottom edge and a small steering wheel
+  (about 20% of the screen width) that turns with the arms. Check with a screenshot: `squash()`
+  sets `scale`, so do not use it on a part that has its own scale.
+- Keep stops (a red light) far enough away that the object stays below the star bar and the ✕ button.
+- Steering: pattern 15 (tilted arms, walk fallback). A tap on the left or right part steers there.
+- Speed: ~260 draw calls and ~30k triangles ran at 60 FPS in the desktop test browser. Share one
+  material per color between the scenery pieces.
+- Not tested with a real child and camera yet.
+
 ## Theme ideas to patterns
 
 | The child loves | Good pattern | Moment of joy |
 |---|---|---|
-| cars, trucks | 1 (touch the light / horn), 3, 4, 15 (steer the car) | the car honks and drives |
+| cars, trucks | 1 (touch the light / horn), 3, 4, 15 (steer the car), 16 (driver's view) | the car honks and drives |
 | trains | 6 or 1 (wave to the driver), 4 | the train toots and leaves the station |
 | dinosaurs | 5 (stomp/jump), 7 | the dinosaur stomps, the ground shakes (camera shake ≤ 0.2 s) |
 | animals | 1, 10 | the animal makes its sound (add a synth sound if needed) |

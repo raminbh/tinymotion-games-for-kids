@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+  <!-- Start-screen picture: the driver's view down a street, a ball waits on the road, a steering wheel at the bottom. -->
+  <!-- grass and a road that runs to the horizon -->
+  <rect x="0" y="70" width="200" height="90" fill="#8bd17c"/>
+  <path d="M88 70 H112 L190 160 H10 Z" fill="#525a66"/>
+  <path d="M88 70 L10 160 H22 L91 70 Z M112 70 L190 160 H178 L109 70 Z" fill="#f4f1ea"/>
+  <g fill="#fff" opacity=".9"><path d="M99 74 h2 l.6 8 h-3.2 Z"/><path d="M98.4 92 h3.2 l1 14 h-5.2 Z"/><path d="M97.4 120 h5.2 l1.6 22 h-8.4 Z"/></g>
+  <!-- trees at the sides -->
+  <g><rect x="30" y="62" width="5" height="14" rx="2" fill="#8d6e63"/><circle cx="32.5" cy="56" r="11" fill="#43a047"/></g>
+  <g><rect x="160" y="58" width="6" height="18" rx="2" fill="#8d6e63"/><circle cx="163" cy="50" r="14" fill="#66bb6a"/></g>
+  <g><rect x="64" y="64" width="3" height="8" rx="1.5" fill="#8d6e63"/><circle cx="65.5" cy="61" r="6" fill="#2e7d32"/></g>
+  <!-- traffic light at the right, green -->
+  <g transform="translate(132 40)">
+    <rect x="-1.5" y="10" width="3" height="26" fill="#b0bec5"/>
+    <rect x="-6" y="-10" width="12" height="26" rx="5" fill="#263238"/>
+    <circle cx="0" cy="-4" r="3.2" fill="#5a1f1c"/><circle cx="0" cy="3" r="3.2" fill="#5c4a12"/><circle cx="0" cy="10" r="3.2" fill="#2ee05a"/>
+  </g>
+  <!-- the ball on the road -->
+  <g transform="translate(122 104)">
+    <ellipse cx="0" cy="11" rx="12" ry="3" fill="#000" opacity=".2"/>
+    <circle cx="0" cy="0" r="11" fill="#fdd835"/>
+    <rect x="-11" y="-2" width="22" height="4" fill="#fff"/>
+    <circle cx="-4.5" cy="-6" r="2" fill="#fff"/><circle cx="4.5" cy="6" r="2" fill="#fff"/>
+    <ellipse cx="-4" cy="-5" rx="3" ry="2" fill="#fff" opacity=".4"/>
+  </g>
+  <!-- the red hood and a big steering wheel, turned right -->
+  <path d="M0 160 Q100 128 200 160 Z" fill="#e53935"/>
+  <path d="M30 156 Q100 136 170 156" stroke="#fff" stroke-width="3" opacity=".3" fill="none" stroke-linecap="round"/>
+  <g transform="translate(100 162) rotate(20)">
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#2b2f36" stroke-width="8"/>
+    <rect x="-28" y="-4" width="56" height="8" rx="4" fill="#2b2f36"/>
+    <rect x="-4" y="-28" width="8" height="28" rx="4" fill="#2b2f36"/>
+    <circle cx="0" cy="0" r="9" fill="#e53935"/>
+  </g>
+</svg>

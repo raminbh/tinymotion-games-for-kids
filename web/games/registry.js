@@ -9,5 +9,6 @@ import hungryTruck from './hungry-truck/game.js';
 import biteDrive from './bite-drive/game.js';
 import goal from './goal/game.js';
 import driveCar from './drive-car/game.js';
+import roadTrip from './road-trip/game.js';
 
-export const GAMES = [trafficLight, crossStreet, hungryCar, hungryTruck, driveCar, goal, biteDrive, toyHunt];
+export const GAMES = [trafficLight, crossStreet, hungryCar, hungryTruck, driveCar, roadTrip, goal, biteDrive, toyHunt];

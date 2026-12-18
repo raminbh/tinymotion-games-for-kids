@@ -1,6 +1,6 @@
 # TinyMotion: open source movement games for kids
 
-**Play offline after download.** All eight games run on your computer without an internet connection, even on the first launch. No accounts, ads or analytics.
+**Play offline after download.** All nine games run on your computer without an internet connection, even on the first launch. No accounts, ads or analytics.
 
 I built TinyMotion for my child. If you try one game together, start with Traffic Light. Reach up to the red light and the cars stop for a duck to cross the road. Reach for green and the cars start moving again. The voice saying "Red! Stop!" can be yours.
 
@@ -33,7 +33,7 @@ Both options include the graphics libraries, body tracking, models, artwork, fon
 
 Play together. Clear the floor and keep cables out of reach. Stand about 2 to 3 metres from the camera so it can see hands and feet. Hold **✕** for 1.2 seconds to leave a game. Close the server window or press `Ctrl+C` in the terminal when you're done.
 
-## Eight toddler games to play together
+## Nine toddler games to play together
 
 | Game | What you do together |
 | --- | --- |
@@ -42,6 +42,7 @@ Play together. Clear the floor and keep cables out of reach. Stand about 2 to 3 
 | Hungry Car | Pick fruit from the sides of the screen to feed a little car. |
 | Hungry Truck | Walk up to a ball or kick it. Watch the truck tip out its load. |
 | Drive the Car | Hold your arms out like a steering wheel and tilt them, or walk left and right, to drive a car to a ball. |
+| Road Trip | Sit in the driver's seat on a 3D street. Steer with tilted arms or by walking to catch balls on the road, and stop at red traffic lights. |
 | Football | Kick a virtual ball past a robot, then take a turn in goal. |
 | Bite and Drive | At a supervised meal, tap to move the car or let the camera detect a hand near the mouth. There's no reward for eating faster. |
 | Cars & Balls | Hold a phone while your child taps toys in the camera view. On supported Android devices, WebXR puts them on the floor. |

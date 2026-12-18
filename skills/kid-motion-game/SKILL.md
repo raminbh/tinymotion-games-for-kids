@@ -26,6 +26,7 @@ adult game: whole-body moves, huge targets, no fail state, the parent's voice fo
    - `web/games/hungry-car/game.js` – touch zones at the sides + a character that reacts (eat, chew, drive off and come back).
    - `web/games/hungry-truck/game.js` – walk to an object (body center) or touch it; alternating sides.
    - `web/games/drive-car/game.js` – steer with tilted arms (hand tilt angle → position), walk fallback, taps anywhere.
+   - `web/games/road-trip/game.js` – a 3D driver's view (first person) with the camera picture as the sky; the car stops in front of a target instead of missing it.
    - `web/games/goal/game.js` – kick a ball (foot speed and direction), physics (cannon-es), animated glTF robots, a demo after 13 s idle, two rounds that switch roles.
    - `web/games/bite-drive/game.js` – seated, hand to mouth (real meals), minimum gap, parent taps anywhere.
    - `web/games/toy-hunt/game.js` – phone AR (WebXR floor, 3D taps). Use only for `setup: 'phone-ar'`.

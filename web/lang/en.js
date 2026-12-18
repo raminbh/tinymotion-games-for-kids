@@ -169,6 +169,17 @@ export default {
         dcSteer_walk: 'Walking only',
       },
     },
+    'road-trip': {
+      title: 'Road Trip',
+      hint: 'Camera 2–3 m away at the height of your child\'s chest, the upper body visible, some room to the sides. The car drives by itself. Your child holds the arms out like a steering wheel and tilts them, or walks left and right, to drive to the ball. Tap the left or right part of the screen to help.',
+      opt: {
+        rtSteer: 'Steer with',
+        rtSteer_both: 'Arms and walking',
+        rtSteer_arms: 'Arms only',
+        rtSteer_walk: 'Walking only',
+        rtLights: 'Traffic lights on the way (the car stops on red)',
+      },
+    },
     'toy-hunt': {
       title: 'Cars & Balls',
       hint: 'Point the phone at the floor',

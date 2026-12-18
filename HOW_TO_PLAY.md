@@ -9,6 +9,7 @@ The start screen has one big button for each game:
 - **🍎 ماشین گشنه (Hungry Car)** – for the TV with a camera. Same setup. See section 5.
 - **🚚 کامیون گشنه (Hungry Truck)** – for the TV with a camera, about 3 m of clear floor. See section 5.
 - **🚗 ماشین‌سواری (Drive the Car)** – for the TV with a camera, some room to the sides. See section 5.
+- **🛣️ سفر با ماشین (Road Trip)** – for the TV with a camera, some room to the sides. See section 5.
 - **⚽ فوتبال (Football)** – for the TV with a camera, the feet visible, about 3 m of clear floor. See section 5.
 - **🥄 هر لقمه یک قدم (Bite and Drive)** – for real meals: camera at the table. See section 5.
 - **🚗 ماشین و توپ (Cars & Balls)** – for the phone (AR). See below.
@@ -30,7 +31,7 @@ After 5 stars there is a big celebration and "آفرین!". After the play-time 
 
 ## 1. Start the game on the PC
 
-1. Install [Python 3](https://www.python.org/downloads/). [Download and extract the ZIP or clone the repository](README.md#play-offline-in-your-browser). All eight games work offline from the first launch.
+1. Install [Python 3](https://www.python.org/downloads/). [Download and extract the ZIP or clone the repository](README.md#play-offline-in-your-browser). All nine games work offline from the first launch.
 2. On Windows, double-click **`PLAY.bat`**. Alternatively, run `python serve.py 8000` from the project folder. Use `python3` on macOS or Linux.
 3. Open [http://localhost:8000](http://localhost:8000) on that computer. Don't open `index.html` directly.
 4. Keep the terminal window open while you play. Close it or press `Ctrl+C` to stop the server.
@@ -133,6 +134,8 @@ The ZIP and the Git clone include two skills for coding assistants. For example,
 - **Hungry Truck:** balls until the truck is full (3 or 5); "walking to the ball pushes it" (on by
   default; off = only hands, feet, and motion near the ball count).
 - **Drive the Car:** steer with arms and walking (default), arms only, or walking only.
+- **Road Trip:** steer with arms and walking (default), arms only, or walking only; "traffic lights on
+  the way" (on by default).
 - **Football:** "after 13 s without a kick, the ball shows a kick by itself" (on by default);
   "switch roles: after 3 goals your child is the goalkeeper" (on by default).
 - **Bite and Drive:** bites until the car is home (3, 5, 8); time between two counted bites
@@ -271,6 +274,27 @@ Camera 2–3 m away, the upper body visible, with some room to the left and righ
 - Show the move first: hold your arms out next to your child and tilt them together.
 - If the car moves when your child only walks, or another person moves it, choose **arms only** in
   Parent settings. For a child who does not spread the arms yet, choose **walking only**.
+
+### Road Trip (سفر با ماشین)
+
+Camera 2–3 m away at the height of your child's chest, the upper body visible, with some room to the
+left and right.
+
+- Your child sits in the driver's seat: a street runs from the bottom of the screen to the horizon,
+  with trees, houses and lamp posts at the sides. A steering wheel and the car's hood are at the
+  bottom. Nothing is drawn above the horizon: your child sees himself there, as in a mirror.
+- The car drives forward by itself, slowly. A ball waits on the left or right side of the road.
+- Your child steers like in Drive the Car: arms out and tilted, or walking left and right. The
+  steering wheel turns with the arms.
+- When the car is in line with the ball, it drives into it: the car hops and honks, the ball pops
+  into confetti, your voice says the ball color, and a star fills.
+- Nothing is missed: when the car is not in line, it slows down and stops in front of the ball and
+  waits. After 9 seconds, the ball wiggles and your voice asks "توپ کجاست؟".
+- After every three balls, a traffic light turns red. The car stops by itself and your voice says
+  "قرمز، وایسا!". Then the light turns green: "سبز، برو!". Turn this off in Parent settings.
+- You can help: tap the left or right part of the screen and the car steers there.
+- The same tips as Drive the Car: show the move first, and use **arms only** or **walking only** if
+  needed.
 
 ### Football (فوتبال)
 
